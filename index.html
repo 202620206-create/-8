@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2-2 실천! 선행나무</title>
+<style>
+:root{--green:#315b3b;--line:#dce8d8;--muted:#718071}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f5f8ed,#fff8f0);font-family:system-ui,"Malgun Gothic",sans-serif;color:#304334;transition:background .3s}
+.app{max-width:780px;margin:auto;padding:16px 13px 40px}
+header,.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 22px #405b350c}
+header{background:#e8f3e5}.scenery{text-align:center;font-size:30px;letter-spacing:5px;min-height:45px}
+h1{margin:0;color:var(--green);font-size:clamp(24px,5vw,34px)}h2{font-size:19px;color:var(--green);margin:0 0 12px}
+.subtitle,.muted{color:var(--muted);font-size:13px}.subtitle{margin:5px 0 15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#fff;border-radius:15px;padding:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--green);margin-top:3px}
+
+/* 나의 선행나무 카드도 계절 풍경 안에 포함 */
+.tree-card{
+ position:relative;isolation:isolate;overflow:hidden;text-align:center;
+ background:transparent;border:1px solid #ffffff80;border-radius:18px;
+ padding:13px;margin-top:12px;min-height:205px;
+ box-shadow:0 5px 18px #345b3518
+}
+.tree-card:before{
+ content:"";position:absolute;inset:0;z-index:-2;
+ background:linear-gradient(180deg,#f7dce8 0%,#fff0e8 62%,#d9edc8 100%);
+ transition:background .7s
+}
+.tree-card:after{
+ content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-48px;height:105px;
+ border-radius:50% 50% 0 0/35% 35% 0 0;background:#a9d18e;
+ box-shadow:0 -25px 0 -6px #c6e2a9;transition:background .7s,box-shadow .7s
+}
+.tree-card>*{position:relative;z-index:1}
+.tree-card .muted{color:#526d58}
+.tree-card h3{margin:2px;color:#285638;text-shadow:0 1px 1px #ffffff70}
+.tree-card .tree{filter:drop-shadow(0 5px 3px #47643b30)}
+
+.tree-card .card-particle{position:absolute;z-index:2;top:-12px;pointer-events:none;animation:cardFall 7s linear infinite}
+.tree-card .card-particle.petal{width:9px;height:7px;border-radius:80% 20% 80% 20%;background:#f49cbd;box-shadow:0 0 4px #fff}
+.tree-card .card-particle.leaf{width:11px;height:8px;border-radius:2px 9px 2px 9px;background:#d97832;transform:rotate(35deg)}
+.tree-card .card-particle.snow{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff}
+@keyframes cardFall{to{transform:translate3d(22px,230px,0) rotate(260deg)}}
+
+body[data-season="여름"] .tree-card:before{background:linear-gradient(180deg,#62c6f4 0%,#c4edff 62%,#a7d66f 100%)}
+body[data-season="여름"] .tree-card:after{background:#69b84e;box-shadow:0 -25px 0 -6px #8dcc63}
+body[data-season="가을"] .tree-card:before{background:linear-gradient(180deg,#f3b06c 0%,#ffe0a3 62%,#d6ad67 100%)}
+body[data-season="가을"] .tree-card:after{background:#bd914e;box-shadow:0 -25px 0 -6px #dfb86e}
+body[data-season="겨울"] .tree-card:before{background:linear-gradient(180deg,#a9cfea 0%,#eaf5ff 62%,#f8fcff 100%)}
+body[data-season="겨울"] .tree-card:after{background:#f7fbff;box-shadow:0 -25px 0 -6px #e4f0f8}
+
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+button{border:0;border-radius:12px;padding:11px 9px;font-weight:700;cursor:pointer;background:#eaf2e7;color:#345b39;font-size:14px}
+.nav-btn{background:#fff;border:1px solid var(--line);font-size:12px}.nav-btn.active,button.primary{background:#47784d;color:white}
+.panel{margin-top:12px}.mission{background:#f5f8ef;border-radius:15px;padding:14px;margin:10px 0}.mission strong{display:block;font-size:18px;margin:8px 0}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}textarea{min-height:90px;resize:vertical}
+.primary{width:100%;margin-top:9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.item{border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center}.emoji{font-size:36px}.item b{display:block;margin:5px}.item button{width:100%;margin-top:8px}
+.pill{font-size:12px;color:#397345;background:#eaf5e8;border-radius:99px;padding:5px 9px}
+.log{padding:11px 0;border-bottom:1px solid #edf1e9}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.proof-img{width:100%;max-width:260px;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
+.seasons{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.seasons button.selected{background:#47784d;color:white}
+.notice{background:#fff4df;border:1px solid #f0dfbb;padding:11px;border-radius:12px;margin-top:12px;color:#775a20;font-size:14px}
+footer{text-align:center;color:#69816a;font-size:13px;padding:20px 5px}
+/* 계절별로 페이지 전체 분위기가 바뀌는 풍경 */
+body{position:relative;min-height:100vh;background:linear-gradient(180deg,#f8dfe9 0%,#fff3e8 55%,#cce7bd 100%);background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--season-sky,linear-gradient(#f8dfe9,#fff3e8 58%,#cce7bd));transition:background .7s}
+body::after{content:"";position:fixed;left:-8%;right:-8%;bottom:-50px;height:34vh;z-index:-1;pointer-events:none;border-radius:50% 50% 0 0 / 22% 22% 0 0;background:var(--season-ground,#a9cf91);box-shadow:0 -35px 0 -8px var(--season-hill,#c1dda9);transition:background .7s,box-shadow .7s}
+body[data-season="봄"]{background:linear-gradient(180deg,#f7dce8 0%,#fff0e8 48%,#d9edc8 100%);background-attachment:fixed;--season-sky:linear-gradient(180deg,#f7dce8 0%,#fff0e8 48%,#d9edc8 100%);--season-ground:#a9d18e;--season-hill:#c6e2a9}
+body[data-season="여름"]{background:linear-gradient(180deg,#69c6f2 0%,#bcecff 48%,#e4f7c9 100%);background-attachment:fixed;--season-sky:linear-gradient(180deg,#69c6f2 0%,#bcecff 48%,#e4f7c9 100%);--season-ground:#5eae55;--season-hill:#8bc96a}
+body[data-season="가을"]{background:linear-gradient(180deg,#f5b36f 0%,#ffe0a4 48%,#f3d49b 100%);background-attachment:fixed;--season-sky:linear-gradient(180deg,#f5b36f 0%,#ffe0a4 48%,#f3d49b 100%);--season-ground:#bd914e;--season-hill:#d9b66e}
+body[data-season="겨울"]{background:linear-gradient(180deg,#9fc8e8 0%,#e4f3ff 55%,#f7fbff 100%);background-attachment:fixed;--season-sky:linear-gradient(180deg,#9fc8e8 0%,#e4f3ff 55%,#f7fbff 100%);--season-ground:#eaf4fb;--season-hill:#d5e7f3}
+.scenery{height:168px;min-height:168px;position:relative;overflow:hidden;border-radius:18px;margin:-5px -5px 12px;letter-spacing:0;font-size:initial;background:linear-gradient(180deg,#f9dce8,#fff0e9 70%,#d6e9c3);isolation:isolate}
+.scenery .sun{position:absolute;width:48px;height:48px;border-radius:50%;background:#ffe68a;right:13%;top:20px;box-shadow:0 0 0 12px #ffe68a35,0 0 35px #fff1a8}
+.scenery .cloud{position:absolute;top:27px;left:13%;width:75px;height:22px;border-radius:30px;background:#fff;opacity:.88;filter:drop-shadow(0 4px 3px #7b8d9830)}
+.scenery .cloud:before,.scenery .cloud:after{content:"";position:absolute;bottom:5px;border-radius:50%;background:inherit}.scenery .cloud:before{width:31px;height:31px;left:12px}.scenery .cloud:after{width:25px;height:25px;left:37px}
+.scenery .hill{position:absolute;bottom:-55px;width:75%;height:115px;border-radius:50%;background:var(--hill-front,#b6d99d)}.scenery .hill.back{left:-12%;bottom:-48px;background:var(--hill-back,#d1e8b7)}.scenery .hill.front{right:-15%;bottom:-65px}
+.scenery .scene-tree{position:absolute;z-index:2;bottom:25px;left:50%;width:94px;height:118px;transform:translateX(-50%)}
+.scenery .trunk{position:absolute;bottom:0;left:42px;width:17px;height:58px;border-radius:9px 9px 3px 3px;background:#8a593c;box-shadow:inset -4px 0 #68452f}
+.scenery .crown{position:absolute;bottom:43px;left:8px;width:78px;height:70px;border-radius:48% 52% 45% 48%;background:var(--tree-leaves,#76ad62);box-shadow:-20px 17px 0 -5px var(--tree-leaves,#76ad62),20px 17px 0 -5px var(--tree-leaves,#76ad62),0 25px 0 -8px var(--tree-shadow,#5c9953);transition:background .6s,box-shadow .6s}
+.scenery .petal,.scenery .leaf,.scenery .snow{position:absolute;z-index:4;top:-15px;animation:fall 6s linear infinite;pointer-events:none}
+.scenery .petal{width:10px;height:7px;border-radius:80% 20% 80% 20%;background:#f6a9c5;box-shadow:0 0 3px #fff}
+.scenery .leaf{width:12px;height:9px;border-radius:2px 9px 2px 9px;background:#d97832;transform:rotate(35deg)}
+.scenery .snow{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff}
+@keyframes fall{0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate3d(45px,190px,0) rotate(300deg);opacity:.8}}
+.scenery .snowman{display:none;position:absolute;z-index:3;right:13%;bottom:17px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 -23px 0 -4px #fff,0 3px 8px #7896aa55}
+.scenery .snowman:before{content:"";position:absolute;left:13px;top:-30px;width:10px;height:4px;background:#33485a;border-radius:2px;box-shadow:0 -5px 0 3px #33485a}
+.scenery .snowman:after{content:"";position:absolute;left:17px;top:-18px;width:5px;height:4px;background:#e58a42;border-radius:0 100% 100% 0}
+body[data-season="여름"] .scenery{background:linear-gradient(180deg,#62c6f4,#c4edff 70%,#a7d66f)}
+body[data-season="여름"] .scenery .sun{background:#fff07a;box-shadow:0 0 0 17px #fff07a55,0 0 48px #fff3a0}
+body[data-season="여름"] .scenery .crown{--tree-leaves:#277d3c;--tree-shadow:#1e6933}
+body[data-season="여름"] .scenery .hill{--hill-front:#69b84e;--hill-back:#8dcc63}
+body[data-season="가을"] .scenery{background:linear-gradient(180deg,#f3b06c,#ffe0a3 70%,#d6ad67)}
+body[data-season="가을"] .scenery .crown{--tree-leaves:#d77b32;--tree-shadow:#a94d25}
+body[data-season="가을"] .scenery .hill{--hill-front:#bd914e;--hill-back:#dfb86e}
+body[data-season="겨울"] .scenery{background:linear-gradient(180deg,#a9cfea,#eaf5ff 70%,#f8fcff)}
+body[data-season="겨울"] .scenery .crown{--tree-leaves:#dcebf2;--tree-shadow:#c3d9e5}
+body[data-season="겨울"] .scenery .trunk{background:#8c8178}
+body[data-season="겨울"] .scenery .hill{--hill-front:#f7fbff;--hill-back:#e4f0f8}
+body[data-season="겨울"] .scenery .snowman{display:block}
+body[data-season="겨울"] .scenery .cloud{background:#f7fbff}
+body[data-season="가을"] .scenery .cloud{background:#fff0d7}
+body[data-season="여름"] .scenery .cloud{background:#fff}
+.reset-wrap{display:flex;justify-content:flex-end;margin-top:10px}
+.reset-btn{background:#fff0ed;color:#a64b42;border:1px solid #f0cbc4;padding:8px 12px;font-size:12px}
+</style></head>
+<body><div class="app">
+<header>
+ <div class="scenery" id="scenery" aria-label="계절별 정원 풍경"><span class="sun"></span><span class="cloud"></span><span class="hill back"></span><span class="hill front"></span><span class="scene-tree"><span class="crown"></span><span class="trunk"></span></span><span class="snowman"></span></div>
+ <h1>🌳 2-2 실천! 선행나무</h1><p class="subtitle">작은 선행이 모여 나만의 정원이 자라나요.</p>
+ <div class="stats"><div class="stat"><small>⭐ 보유 포인트</small><strong><span id="points">0</span> P</strong></div><div class="stat"><small>🌱 누적 선행 횟수</small><strong><span id="count">0</span>회</strong></div></div>
+ <div class="reset-wrap"><button type="button" class="reset-btn" id="resetApp">↻ 전체 초기화</button></div>
+ <div class="tree-card"><div class="muted">나의 선행나무</div><div class="tree" id="tree">🌱</div><h3 id="stageName">작은 씨앗</h3><p class="muted" id="stageHint">첫 번째 선행을 실천해 새싹을 틔워보세요!</p><div id="decorDisplay" style="font-size:25px;min-height:30px"></div></div>
+</header>
+<nav>
+ <button class="nav-btn active" data-tab="home">🏠 홈</button><button class="nav-btn" data-tab="mission">🎯 목표·인증</button><button class="nav-btn" data-tab="shop">🛍️ 꾸미기 상점</button><button class="nav-btn" data-tab="calendar">📅 선행 달력</button>
+</nav>
+<section class="panel tab" id="home">
+ <h2>오늘의 선행 미션</h2><div class="mission"><span class="pill">오늘의 추천</span><strong id="missionText">친구에게 먼저 따뜻하게 인사하기 😊</strong><p class="muted">미션을 실천하고 완료하면 10P를 받아요.</p><button class="primary" id="missionDone">미션 완료하기 (+10P)</button></div>
+ <h2 style="margin-top:20px">나의 선행 목표</h2><div id="homeGoal" class="muted">아직 목표를 정하지 않았어요. 목표·인증 메뉴에서 정해 보세요!</div>
+ <h2 style="margin-top:20px">최근 선행 기록</h2><div id="recentLogs" class="muted">아직 기록이 없어요.</div>
+</section>
+<section class="panel tab" id="mission" hidden>
+ <h2>🎯 나만의 선행 목표 설정</h2><p class="muted">직접 실천하고 싶은 선행을 정하고 저장해 보세요.</p>
+ <input id="goalInput" maxlength="100" placeholder="예: 매일 친구 한 명에게 먼저 인사하기"><button class="primary" id="setGoal">목표 저장하기</button>
+ <div class="mission" id="goalCard" hidden><span class="pill">내가 정한 목표</span><strong id="goalText"></strong><button id="clearGoal">목표 지우기</button></div>
+ <h2 style="margin-top:24px">📝 선행 기록 & 사진 인증</h2><p class="muted">실천한 내용을 글로 쓰고 사진도 올릴 수 있어요. 인증을 완료하면 10P를 적립해요.</p>
+ <textarea id="recordText" placeholder="예: 친구가 어려워하는 문제를 함께 풀어주었다!"></textarea>
+ <label class="muted" for="photoInput" style="display:block;margin:12px 0 6px">📷 인증 사진 올리기</label><input id="photoInput" type="file" accept="image/*" capture="environment">
+ <div id="photoPreview" style="margin-top:8px"></div><button class="primary" id="saveRecord">선행 인증하고 10P 받기</button>
+ <p class="muted">사진은 이 브라우저에 저장되며 공개되지 않아요. 사진은 2MB 이하로 선택해 주세요.</p><div id="allLogs" style="margin-top:15px"></div>
+</section>
+<section class="panel tab" id="shop" hidden>
+ <h2>🛍️ 꾸미기 상점</h2><p class="muted">포인트로 정원에 놓을 아이템을 모아 보세요.</p><div class="grid" id="shopItems"></div>
+ <h2 style="margin-top:24px">🍃 계절별 정원 테마</h2><p class="muted">배경은 무료 기본 테마예요. 계절에 따라 배경뿐 아니라 하늘과 주변 장식도 바뀌어요.</p>
+ <div class="seasons"><button data-season="봄">🌸 봄</button><button data-season="여름">🌿 여름</button><button data-season="가을">🍁 가을</button><button data-season="겨울">❄️ 겨울</button></div><p class="muted" id="seasonLabel">현재 배경: 봄</p>
+</section>
+<section class="panel tab" id="calendar" hidden><h2>📅 나의 선행 달력</h2><p class="muted">실천한 날짜와 내용을 모아 볼 수 있어요.</p><div id="calendarContent"></div></section>
+<div id="notice" class="notice" hidden></div><footer>작은 배려가 모여 아름다운 세상을 만들어요 🌷</footer>
+</div>
+<script>
+const KEY='goodTreeApp_v2';
+const base={points:0,count:0,logs:[],owned:[],decor:[],season:'봄',missionDone:false,missionDate:'',goal:''};
+let state;try{state={...base,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){state={...base}}
+const items=[
+['알록달록 꽃','🌸',20],['작은 소나무','🌲',30],['해바라기','🌻',40],['귀여운 버섯','🍄',15],['사과나무','🍎',50],['튤립','🌷',25],
+['네잎클로버','🍀',20],['민들레','🌼',25],['벚꽃 가지','🌺',35],['선물 상자','🎁',30],['작은 연못','🪷',45],['나비 친구','🦋',20],
+['무당벌레','🐞',15],['작은 새','🐦',25],['구름 장식','☁️',15],['무지개','🌈',40],['별 장식','⭐',20],['달 장식','🌙',25],
+['눈사람','☃️',35],['크리스마스 트리','🎄',60],['호박 장식','🎃',35],['풍선','🎈',20],['울타리','🪵',30],['벤치','🪑',45],
+['분수','⛲',55],['나무 그네','🪢',45],['작은 집','🏡',70],['나비 정원','🦋',50],['도토리','🌰',15],['레몬 나무','🍋',50]
+];
+const missions=['친구에게 먼저 따뜻하게 인사하기 😊','주변에 떨어진 쓰레기 줍기 🌱','친구의 이야기를 끝까지 들어주기 💚','가족에게 고맙다고 말하기 🌷','교실 정리정돈을 함께하기 🧹','힘들어하는 친구에게 도움 주기 🤝'];
+const today=()=>new Date().toLocaleDateString('ko-KR');
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){notify('저장 공간이 부족해요. 오래된 사진 기록을 정리해 주세요.')}render()}
+function notify(msg){const n=document.getElementById('notice');n.textContent=msg;n.hidden=false;clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.hidden=true,3200)}
+function addDeed(text,photo=''){state.points+=10;state.count++;state.logs.push({text,date:today(),points:10,photo});save();notify('선행 인증 완료! 10P를 적립했어요 🎉')}
+function render(){
+ document.getElementById('points').textContent=state.points;document.getElementById('count').textContent=state.count;
+ const stage=state.count>=10?3:state.count>=5?2:state.count>=1?1:0,trees=['🌱','🌿','🌳','🌳🌸'],names=['작은 씨앗','새싹이 자라고 있어요!','튼튼한 나무','꽃이 핀 나무'],targets=[1,5,10];
+ const seasonalTrees={봄:['🌱','🌿','🌸','🌸🌳'],여름:['🌱','🌿','🌳','🌳🌳'],가을:['🌱','🌿','🍂','🍁🌳'],겨울:['🌱','🌿','🌲','❄️🌲']};
+ document.getElementById('tree').textContent=(seasonalTrees[state.season]||trees)[stage];document.getElementById('stageName').textContent=names[stage];document.getElementById('stageHint').textContent=stage===3?'멋져요! 나의 선행나무가 활짝 피었어요!':`다음 성장까지 ${targets[stage]-state.count}회 남았어요.`;
+ document.getElementById('decorDisplay').textContent=state.decor.join(' ');
+ document.getElementById('homeGoal').textContent=state.goal||'아직 목표를 정하지 않았어요. 목표·인증 메뉴에서 정해 보세요!';
+ document.getElementById('goalCard').hidden=!state.goal;document.getElementById('goalText').textContent=state.goal||'';
+ const logsHtml=state.logs.slice().reverse().map(l=>`<div class="log"><div class="row"><b>${escapeHtml(l.date)}</b><span class="pill">+${l.points}P</span></div><div>${escapeHtml(l.text)}</div>${l.photo?`<img class="proof-img" src="${l.photo}" alt="선행 인증 사진">`:''}</div>`).join('');
+ document.getElementById('recentLogs').innerHTML=logsHtml?state.logs.slice(-3).reverse().map(l=>`<div class="log row"><span>🌱 ${escapeHtml(l.text)}</span><span class="pill">+${l.points}P</span></div>`).join(''):'아직 기록이 없어요.';
+ document.getElementById('allLogs').innerHTML=logsHtml||'<p class="muted">아직 기록이 없어요.</p>';
+ const done=state.missionDone&&state.missionDate===today();document.getElementById('missionDone').disabled=done;document.getElementById('missionDone').textContent=done?'오늘의 미션 완료 ✓':'미션 완료하기 (+10P)';
+ document.getElementById('shopItems').innerHTML=items.map((it,i)=>{const owned=state.owned.includes(it[0]);return `<div class="item"><div class="emoji">${it[1]}</div><b>${it[0]}</b><span class="muted">${it[2]}P</span>${owned?`<button data-place="${i}">정원에 놓기</button>`:`<button data-buy="${i}" ${state.points<it[2]?'disabled':''}>구매하기</button>`}</div>`}).join('');
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(+b.dataset.buy));document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{state.decor.push(items[+b.dataset.place][1]);save();notify('아이템을 정원에 배치했어요!')});
+ const scenes={봄:{label:'벚꽃이 흩날리는 포근한 봄 정원',particle:'petal',count:13},여름:{label:'푸른 하늘과 짙은 녹음이 가득한 여름 정원',particle:'petal',count:5},가을:{label:'황금빛 들판과 단풍잎이 흩날리는 가을 정원',particle:'leaf',count:13},겨울:{label:'눈 덮인 나무와 눈사람이 있는 겨울 정원',particle:'snow',count:18}};
+ document.body.dataset.season=state.season;const scene=document.getElementById('scenery');scene.querySelectorAll('.particle').forEach(x=>x.remove());
+ for(let i=0;i<scenes[state.season].count;i++){const part=document.createElement('i');part.className='particle '+scenes[state.season].particle;part.style.left=(4+(i*37)%92)+'%';part.style.animationDelay=(-((i*0.73)%7))+'s';part.style.animationDuration=(5+(i%5)*0.7)+'s';scene.appendChild(part)}
+ const treeCard=document.querySelector('.tree-card');treeCard.querySelectorAll('.card-particle').forEach(x=>x.remove());
+ const cardParticle=state.season==='봄'?'petal':state.season==='가을'?'leaf':state.season==='겨울'?'snow':'petal';
+ const cardCount=state.season==='여름'?4:10;
+ for(let i=0;i<cardCount;i++){const p=document.createElement('i');p.className='card-particle '+cardParticle;p.style.left=(5+(i*29)%90)+'%';p.style.animationDelay=(-((i*.81)%7))+'s';p.style.animationDuration=(5+(i%4)*.8)+'s';treeCard.appendChild(p)}
+
+ document.getElementById('seasonLabel').textContent='현재 배경: '+state.season+' · '+scenes[state.season].label;
+ document.querySelectorAll('[data-season]').forEach(b=>b.classList.toggle('selected',b.dataset.season===state.season));
+ const grouped={};state.logs.forEach(l=>(grouped[l.date]??=[]).push(l));
+ document.getElementById('calendarContent').innerHTML=Object.entries(grouped).reverse().map(([d,ls])=>`<div class="log"><b>📆 ${escapeHtml(d)}</b>${ls.map(l=>`<div style="padding:6px 0">🌱 ${escapeHtml(l.text)} <span class="pill">+${l.points}P</span></div>${l.photo?`<img class="proof-img" src="${l.photo}" alt="선행 인증 사진">`:''}`).join('')}</div>`).join('')||'<p class="muted">아직 기록이 없어요.</p>';
+}
+function buy(i){const it=items[i];if(state.points<it[2]){notify('포인트가 부족해요! 선행을 모아봐요^^');return}state.points-=it[2];state.owned.push(it[0]);save();notify(it[0]+' 구매 완료! 정원에 배치해 보세요.')}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!==b.dataset.tab);document.getElementById('notice').hidden=true}));
+document.getElementById('missionDone').addEventListener('click',()=>{if(state.missionDone&&state.missionDate===today())return;const text=missions[new Date().getDate()%missions.length];state.missionDone=true;state.missionDate=today();addDeed(text)});
+document.getElementById('setGoal').addEventListener('click',()=>{const v=document.getElementById('goalInput').value.trim();if(!v){notify('실천하고 싶은 목표를 입력해 주세요!');return}state.goal=v;save();notify('나만의 선행 목표를 저장했어요! 🎯')});
+document.getElementById('clearGoal').addEventListener('click',()=>{state.goal='';document.getElementById('goalInput').value='';save();notify('목표를 지웠어요.')});
+let photoData='';
+document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files[0],p=document.getElementById('photoPreview');p.innerHTML='';photoData='';if(!f)return;if(!f.type.startsWith('image/')){notify('이미지 파일을 선택해 주세요.');return}if(f.size>2*1024*1024){notify('사진은 2MB 이하로 선택해 주세요.');e.target.value='';return}const r=new FileReader();r.onload=()=>{photoData=r.result;const im=document.createElement('img');im.src=photoData;im.className='proof-img';im.alt='사진 미리보기';p.appendChild(im)};r.readAsDataURL(f)});
+document.getElementById('saveRecord').addEventListener('click',()=>{const t=document.getElementById('recordText').value.trim();if(!t&&!photoData){notify('선행 내용을 글로 적거나 사진을 올려 주세요!');return}addDeed(t||'사진으로 선행을 인증했어요.',photoData);document.getElementById('recordText').value='';document.getElementById('photoInput').value='';document.getElementById('photoPreview').innerHTML='';photoData=''});
+document.querySelectorAll('[data-season]').forEach(b=>b.addEventListener('click',()=>{state.season=b.dataset.season;save();notify(state.season+' 정원 테마로 바꿨어요!')}));
+document.getElementById('resetApp').addEventListener('click',()=>{if(!confirm('포인트, 선행 횟수, 사진을 포함한 모든 기록과 꾸미기 상태를 초기화할까요? 초기화한 내용은 되돌릴 수 없어요.'))return;state={...base,logs:[],owned:[],decor:[]};try{localStorage.removeItem(KEY)}catch(e){}document.getElementById('goalInput').value='';document.getElementById('recordText').value='';document.getElementById('photoInput').value='';document.getElementById('photoPreview').innerHTML='';photoData='';save();notify('모든 기록을 초기화했어요. 새로운 선행을 시작해 봐요!')});
+render();
+</script></body></html>
